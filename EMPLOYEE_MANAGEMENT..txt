@@ -1,0 +1,910 @@
+Server [localhost]:
+Database [postgres]:
+Port [5432]:
+Username [postgres]:
+Password for user postgres:
+psql (16.9)
+WARNING: Console code page (437) differs from Windows code page (1252)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=# \c employee_management
+You are now connected to database "employee_management" as user "postgres".
+
+
+employee_management=# select * from departments;
+ department_id |     department_name
+---------------+--------------------------
+             1 | Human Resources
+             2 | Finance
+             3 | Infomation Technology
+             4 | Marketing
+             5 | Legal
+             6 | Operation
+             7 | Customer Services
+             8 | Sales
+             9 | Research and Development
+            10 | Procurement
+(10 rows)
+
+
+employee_management=# select * from employee;
+ employee_id | first_name | last_name |           email           | hire_date  | salary  | department_id
+-------------+------------+-----------+---------------------------+------------+---------+---------------
+         101 | Alice      | Johnson   | alice.johnson@company.com | 2015-03-15 | 4500.00 |             1
+         102 | Bob        | Smith     | bob.smith@company.com     | 2018-06-23 | 5200.00 |             3
+         103 | Carol      | Adams     | carol.adams@company.com   | 2012-09-10 | 6700.00 |             2
+         104 | David      | Lee       | david.lee@company.com     | 2020-01-05 | 3800.00 |             4
+         105 | Eve        | Martins   | eve.martins@company.com   | 2019-12-11 | 4000.00 |             3
+         106 | Frank      | Green     | frank.green@company.com   | 2017-07-08 | 6000.00 |             8
+         107 | Grace      | Brown     | grace.brown@company.com   | 2014-11-02 | 4900.00 |             5
+         108 | Hank       | Wilson    | hank.wilson@company.com   | 2013-02-17 | 3100.00 |             6
+         109 | Ivy        | Clark     | ivy.clark@company.com     | 2021-08-30 | 2700.00 |             9
+         110 | Jake       | White     | jake.white@company.com    | 2022-05-19 | 3600.00 |             7
+(10 rows)
+
+
+employee_management=# select * from projects;
+ project_id |       project_name        | start_date |  end_date
+------------+---------------------------+------------+------------
+        201 | HR Revamp                 | 2023-01-01 | 2023-12-31
+        202 | Finance Automation        | 2022-05-15 | 2023-04-30
+        203 | IT Infrastracture Upgrade | 2024-01-01 |
+        204 | Marketing Blitz 2025      | 2025-02-01 | 2025-06-30
+        205 | Legal Compliance          | 2023-07-10 | 2024-01-10
+        206 | CUstomer Portal           | 2021-11-01 | 2022-10-31
+        207 | Sales Booster             | 2022-04-01 | 2023-03-31
+        208 | R&D Pilot                 | 2025-01-01 |
+        209 | Procurement Tracker       | 2024-03-15 | 2024-11-15
+        210 | 0perations Streamline     | 2022-09-01 | 2023-09-01
+(10 rows)
+
+
+employee_management=# select * from employee_projects;
+ employee_id | project_id | assigned_date
+-------------+------------+---------------
+         101 |        201 | 2023-01-10
+         102 |        203 | 2024-01-05
+         103 |        202 | 2022-05-20
+         104 |        204 | 2025-02-10
+         105 |        203 | 2024-01-07
+         106 |        207 | 2022-04-15
+         107 |        205 | 2023-07-15
+         108 |        210 | 2022-09-10
+         109 |        208 | 2025-01-10
+         110 |        206 | 2021-11-05
+(10 rows)
+
+
+Q.1.employee_management=#employee_management=# select concat( first_name,' ',last_name) as full_name from employee;
+   full_name
+---------------
+ Alice Johnson
+ Bob Smith
+ Carol Adams
+ David Lee
+ Eve Martins
+ Frank Green
+ Grace Brown
+ Hank Wilson
+ Ivy Clark
+ Jake White
+(10 rows)
+
+
+Q.2. employee_management=# select lower(concat(first_name,' ',last_name)) as full_name from employee;
+   full_name
+---------------
+ alice johnson
+ bob smith
+ carol adams
+ david lee
+ eve martins
+ frank green
+ grace brown
+ hank wilson
+ ivy clark
+ jake white
+(10 rows)
+
+
+Q.3. employee_management=# select substring(first_name,1,3) from employee;
+ substring
+-----------
+ Ali
+ Bob
+ Car
+ Dav
+ Eve
+ Fra
+ Gra
+ Han
+ Ivy
+ Jak
+(10 rows)
+
+Q.4. employee_management=# select replace( email, '@company.com','@org.com') as email from employee;
+         email
+-----------------------
+ alice.johnson@org.com
+ bob.smith@org.com
+ carol.adams@org.com
+ david.lee@org.com
+ eve.martins@org.com
+ frank.green@org.com
+ grace.brown@org.com
+ hank.wilson@org.com
+ ivy.clark@org.com
+ jake.white@org.com
+(10 rows)
+
+
+Q.5. employee_management=# select trim(project_name) as trimmed_project_name from projects;
+   trimmed_project_name
+---------------------------
+ HR Revamp
+ Finance Automation
+ IT Infrastracture Upgrade
+ Marketing Blitz 2025
+ Legal Compliance
+ CUstomer Portal
+ Sales Booster
+ R&D Pilot
+ Procurement Tracker
+ 0perations Streamline
+(10 rows)
+
+
+Q.6. employee_management=# select length(concat(first_name,' ',last_name)) as full_name from employee;
+ full_name
+-----------
+        13
+         9
+        11
+         9
+        11
+        11
+        11
+        11
+         9
+        10
+(10 rows)
+
+
+Q.7. employee_management=# select POSITION ('@' IN email) from employee;
+ position
+----------
+       14
+       10
+       12
+       10
+       12
+       12
+       12
+       12
+       10
+       11
+(10 rows)
+
+
+Q.8. employee_management=employee_management=# select case when first_name in ('Alice', 'Johnson') then concat('Ms.', first_name,' ',last_name) when first_name in ('Bob', 'Smith') then concat('Mr.', first_name,' ',last_name) when first_name in ('Carol', 'Adams') then concat('Ms.', first_name,' ',last_name) when first_name in ('David', 'Lee') then concat('Mr.', first_name,' ',last_name) when first_name in ('Eve', 'Martins') then concat('Ms.', first_name,' ',last_name) when first_name in ('Frank', 'Green') then concat('Mr.', first_name,' ',last_name) when first_name in ('Grace', 'Brown') then concat('Ms.', first_name,' ',last_name) when first_name in ('Hank', 'Wilson') then concat('Mr.', first_name,' ',last_name) when first_name in ('Ivy', 'Clark') then concat('Ms.', first_name,' ',last_name) when first_name in ('Jake', 'White') then concat('Mr.', first_name,' ',last_name) else concat(first_name,' ',last_name) end from employee;
+      concat
+------------------
+ Ms.Alice Johnson
+ Mr.Bob Smith
+ Ms.Carol Adams
+ Mr.David Lee
+ Ms.Eve Martins
+ Mr.Frank Green
+ Ms.Grace Brown
+ Mr.Hank Wilson
+ Ms.Ivy Clark
+ Mr.Jake White
+(10 rows)
+
+
+Q.9. employee_management=# select upper (project_name) from projects;
+           upper
+---------------------------
+ HR REVAMP
+ FINANCE AUTOMATION
+ IT INFRASTRACTURE UPGRADE
+ MARKETING BLITZ 2025
+ LEGAL COMPLIANCE
+ CUSTOMER PORTAL
+ SALES BOOSTER
+ R&D PILOT
+ PROCUREMENT TRACKER
+ 0PERATIONS STREAMLINE
+(10 rows)
+
+
+Q.10. employee_management=# select replace (project_name, '-', '') from projects;
+          replace
+---------------------------
+ HR Revamp
+ Finance Automation
+ IT Infrastracture Upgrade
+ Marketing Blitz 2025
+ Legal Compliance
+ CUstomer Portal
+ Sales Booster
+ R&D Pilot
+ Procurement Tracker
+ 0perations Streamline
+(10 rows)
+
+
+Q.11. employee_management=# select concat ('Emp: ', e.first_name,' ',e.last_name, ' (', d.department_name, ') ') as emp_label from employee e join departments d on e.department_id = d.department_id;
+                 emp_label
+--------------------------------------------
+ Emp: Alice Johnson (Human Resources)
+ Emp: Bob Smith (Infomation Technology)
+ Emp: Carol Adams (Finance)
+ Emp: David Lee (Marketing)
+ Emp: Eve Martins (Infomation Technology)
+ Emp: Frank Green (Sales)
+ Emp: Grace Brown (Legal)
+ Emp: Hank Wilson (Operation)
+ Emp: Ivy Clark (Research and Development)
+ Emp: Jake White (Customer Services)
+(10 rows)
+
+
+Q.12. employee_management=# select length (email) as email_length from employee;
+ email_length
+--------------
+           25
+           21
+           23
+           21
+           23
+           23
+           23
+           23
+           21
+           22
+(10 rows)
+
+
+Q.13. employee_management=# SELECT CASE WHEN POSITION ('.' IN email ) > 0 THEN SUBSTRING (email FROM POSITION('.' IN email) + 1  FOR POSITION('@' IN  email) - POSITION('.' IN email) - 1) ELSE NULL END AS extracted_last_name FROM employee;
+ extracted_last_name
+---------------------
+ johnson
+ smith
+ adams
+ lee
+ martins
+ green
+ brown
+ wilson
+ clark
+ white
+(10 rows)
+
+
+Q.14. employee_management=# select concat(upper(last_name),' ',first_name) from employee;
+    concat
+---------------
+ JOHNSON Alice
+ SMITH Bob
+ ADAMS Carol
+ LEE David
+ MARTINS Eve
+ GREEN Frank
+ BROWN Grace
+ WILSON Hank
+ CLARK Ivy
+ WHITE Jake
+(10 rows)
+
+
+Q.15. employee_management=# select e.employee_id, concat(e.first_name,' ',e.last_name, case when current_date between p.start_date and p.end_date then ' (active) ' else '' end) as full_name_status from employee e left join employee_projects ep on e.employee_id = ep.employee_id left join projects p on ep.project_id = p.project_id;
+ employee_id | full_name_status
+-------------+------------------
+         101 | Alice Johnson
+         102 | Bob Smith
+         103 | Carol Adams
+         104 | David Lee
+         105 | Eve Martins
+         106 | Frank Green
+         107 | Grace Brown
+         108 | Hank Wilson
+         109 | Ivy Clark
+         110 | Jake White
+(10 rows)
+
+
+Q.16. employee_management=# select employee_id, round(salary) as rounded_salary from employee;
+ employee_id | rounded_salary
+-------------+----------------
+         101 |           4500
+         102 |           5200
+         103 |           6700
+         104 |           3800
+         105 |           4000
+         106 |           6000
+         107 |           4900
+         108 |           3100
+         109 |           2700
+         110 |           3600
+(10 rows)
+
+Q.17. employee_management=# select employee_id, salary from employee where mod(salary, 2) = 0;
+ employee_id | salary
+-------------+---------
+         101 | 4500.00
+         102 | 5200.00
+         103 | 6700.00
+         104 | 3800.00
+         105 | 4000.00
+         106 | 6000.00
+         107 | 4900.00
+         108 | 3100.00
+         109 | 2700.00
+         110 | 3600.00
+(10 rows)
+
+
+Q.18. employee_management=# select project_id, start_date, end_date, (end_date - start_date) as duration_days from projects;
+ project_id | start_date |  end_date  | duration_days
+------------+------------+------------+---------------
+        201 | 2023-01-01 | 2023-12-31 |           364
+        202 | 2022-05-15 | 2023-04-30 |           350
+        203 | 2024-01-01 |            |
+        204 | 2025-02-01 | 2025-06-30 |           149
+        205 | 2023-07-10 | 2024-01-10 |           184
+        206 | 2021-11-01 | 2022-10-31 |           364
+        207 | 2022-04-01 | 2023-03-31 |           364
+        208 | 2025-01-01 |            |
+        209 | 2024-03-15 | 2024-11-15 |           245
+        210 | 2022-09-01 | 2023-09-01 |           365
+(10 rows)
+
+
+                                                             ^
+Q.19. employee_management=# SELECT ABS(E1.salary - e2.salary) AS salary_difference FROM employee e1 JOIN employee e2 ON e1.employee_id = 1 AND e2. employee_id =2;
+ salary_difference
+-------------------
+(0 rows)
+
+
+Q.20. employee_management=# select employee_id, salary, salary * power(1.10, 1) as increased_salary from employee;
+ employee_id | salary  |    increased_salary
+-------------+---------+-------------------------
+         101 | 4500.00 | 4950.000000000000000000
+         102 | 5200.00 | 5720.000000000000000000
+         103 | 6700.00 | 7370.000000000000000000
+         104 | 3800.00 | 4180.000000000000000000
+         105 | 4000.00 | 4400.000000000000000000
+         106 | 6000.00 | 6600.000000000000000000
+         107 | 4900.00 | 5390.000000000000000000
+         108 | 3100.00 | 3410.000000000000000000
+         109 | 2700.00 | 2970.000000000000000000
+         110 | 3600.00 | 3960.000000000000000000
+(10 rows)
+
+
+
+Q.21. employee_management=# SELECT employee_id, salary, FLOOR(RANDOM() * 9000 + 1000):: INT AS random_test_id from employee;
+ employee_id | salary  | random_test_id
+-------------+---------+----------------
+         101 | 4500.00 |           2751
+         102 | 5200.00 |           5828
+         103 | 6700.00 |           2063
+         104 | 3800.00 |           4157
+         105 | 4000.00 |           7666
+         106 | 6000.00 |           2220
+         107 | 4900.00 |           7132
+         108 | 3100.00 |           1339
+         109 | 2700.00 |           2989
+         110 | 3600.00 |           7371
+(10 rows)
+
+Q.22. employee_management=# select employee_id, salary, ceil(salary) as ceil_salary, floor(salary) as floor_salary from employee;
+ employee_id | salary  | ceil_salary | floor_salary
+-------------+---------+-------------+--------------
+         101 | 4500.00 |        4500 |         4500
+         102 | 5200.00 |        5200 |         5200
+         103 | 6700.00 |        6700 |         6700
+         104 | 3800.00 |        3800 |         3800
+         105 | 4000.00 |        4000 |         4000
+         106 | 6000.00 |        6000 |         6000
+         107 | 4900.00 |        4900 |         4900
+         108 | 3100.00 |        3100 |         3100
+         109 | 2700.00 |        2700 |         2700
+         110 | 3600.00 |        3600 |         3600
+(10 rows)
+
+Q.23. employee_management=#  alter table employee
+employee_management-#  add column phone_number  VARCHAR(15);
+ALTER TABLE
+employee_management=# update employee
+employee_management-# set phone_number = case employee_id
+employee_management-# when 101 then '0789999999'
+employee_management-# when 102 then '0787777777'
+employee_management-# when 103 then '0786666666'
+employee_management-# when 104 then '0785555555'
+employee_management-# when 105 then '0784444444'
+employee_management-# when 106 then '0783333333'
+employee_management-# when 107 then '0782222222'
+employee_management-# when 108 then '0781111111'
+employee_management-# when 109 then '0781987653'
+employee_management-# when 110 then '0798888827'
+employee_management-# else phone_number end;
+UPDATE 10
+
+
+employee_management=# select * from employee;
+ employee_id | first_name | last_name |           email           | hire_date  | salary  | department_id | phone_number
+-------------+------------+-----------+---------------------------+------------+---------+---------------+--------------
+         101 | Alice      | Johnson   | alice.johnson@company.com | 2015-03-15 | 4500.00 |             1 | 0789999999
+         102 | Bob        | Smith     | bob.smith@company.com     | 2018-06-23 | 5200.00 |             3 | 0787777777
+         103 | Carol      | Adams     | carol.adams@company.com   | 2012-09-10 | 6700.00 |             2 | 0786666666
+         104 | David      | Lee       | david.lee@company.com     | 2020-01-05 | 3800.00 |             4 | 0785555555
+         105 | Eve        | Martins   | eve.martins@company.com   | 2019-12-11 | 4000.00 |             3 | 0784444444
+         106 | Frank      | Green     | frank.green@company.com   | 2017-07-08 | 6000.00 |             8 | 0783333333
+         107 | Grace      | Brown     | grace.brown@company.com   | 2014-11-02 | 4900.00 |             5 | 0782222222
+         108 | Hank       | Wilson    | hank.wilson@company.com   | 2013-02-17 | 3100.00 |             6 | 0781111111
+         109 | Ivy        | Clark     | ivy.clark@company.com     | 2021-08-30 | 2700.00 |             9 | 0781987653
+         110 | Jake       | White     | jake.white@company.com    | 2022-05-19 | 3600.00 |             7 | 0798888827
+(10 rows)
+
+employee_management=# select employee_id, phone_number, length(phone_number) as phone_length from employee;
+ employee_id | phone_number | phone_length
+-------------+--------------+--------------
+         101 | 0789999999   |           10
+         102 | 0787777777   |           10
+         103 | 0786666666   |           10
+         104 | 0785555555   |           10
+         105 | 0784444444   |           10
+         106 | 0783333333   |           10
+         107 | 0782222222   |           10
+         108 | 0781111111   |           10
+         109 | 0781987653   |           10
+         110 | 0798888827   |           10
+(10 rows)
+
+
+Q.24. employee_management=#  select employee_id, salary,
+employee_management-# case
+employee_management-# when salary >= 10000 then 'HIGH'
+employee_management-# when salary >= 5000 then 'MEDIUM'
+employee_management-# else 'LOW' end as salary_category from employee;
+ employee_id | salary  | salary_category
+-------------+---------+-----------------
+         101 | 4500.00 | LOW
+         102 | 5200.00 | MEDIUM
+         103 | 6700.00 | MEDIUM
+         104 | 3800.00 | LOW
+         105 | 4000.00 | LOW
+         106 | 6000.00 | MEDIUM
+         107 | 4900.00 | LOW
+         108 | 3100.00 | LOW
+         109 | 2700.00 | LOW
+         110 | 3600.00 | LOW
+(10 rows)
+
+Q.25. employee_management=#  select employee_id, salary, length(replace(to_char(salary, 'fm999999999.00'), '.', '')) as digit_count from employee;
+ employee_id | salary  | digit_count
+-------------+---------+-------------
+         101 | 4500.00 |           6
+         102 | 5200.00 |           6
+         103 | 6700.00 |           6
+         104 | 3800.00 |           6
+         105 | 4000.00 |           6
+         106 | 6000.00 |           6
+         107 | 4900.00 |           6
+         108 | 3100.00 |           6
+         109 | 2700.00 |           6
+         110 | 3600.00 |           6
+(10 rows)
+ 
+
+
+Q.26. employee_management=# select current_date as today_date ;
+ today_date
+------------
+ 2025-08-02
+(1 row)
+
+
+Q.27. employee_management=# select employee_id, first_name, last_name, current_date - hire_date as days_worked from employee;
+ employee_id | first_name | last_name | days_worked
+-------------+------------+-----------+-------------
+         101 | Alice      | Johnson   |        3793
+         102 | Bob        | Smith     |        2597
+         103 | Carol      | Adams     |        4709
+         104 | David      | Lee       |        2036
+         105 | Eve        | Martins   |        2061
+         106 | Frank      | Green     |        2947
+         107 | Grace      | Brown     |        3926
+         108 | Hank       | Wilson    |        4549
+         109 | Ivy        | Clark     |        1433
+         110 | Jake       | White     |        1171
+(10 rows)
+
+
+Q.28. employee_management=# select * from employee where extract( year from hire_date) = extract( year from current_date);
+ employee_id | first_name | last_name | email | hire_date | salary | department_id | phone_number
+-------------+------------+-----------+-------+-----------+--------+---------------+--------------
+(0 rows)
+
+
+Q.29. employee_management=# select now() as current_datetime;
+       current_datetime
+-------------------------------
+ 2025-08-02 17:48:18.371793+02
+(1 row)
+
+
+Q.30. employee_management=# select employee_id, extract( year from hire_date) as hire_year, extract( month from hire_date) as hire_month, extract (day from hire_date) as hire_day from employee;
+ employee_id | hire_year | hire_month | hire_day
+-------------+-----------+------------+----------
+         101 |      2015 |          3 |       15
+         102 |      2018 |          6 |       23
+         103 |      2012 |          9 |       10
+         104 |      2020 |          1 |        5
+         105 |      2019 |         12 |       11
+         106 |      2017 |          7 |        8
+         107 |      2014 |         11 |        2
+         108 |      2013 |          2 |       17
+         109 |      2021 |          8 |       30
+         110 |      2022 |          5 |       19
+(10 rows)
+
+
+Q.31. employee_management=# select  * from employee where hire_date < date '2020-01-01';
+ employee_id | first_name | last_name |           email           | hire_date  | salary  | department_id | phone_number
+-------------+------------+-----------+---------------------------+------------+---------+---------------+--------------
+         101 | Alice      | Johnson   | alice.johnson@company.com | 2015-03-15 | 4500.00 |             1 | 0789999999
+         102 | Bob        | Smith     | bob.smith@company.com     | 2018-06-23 | 5200.00 |             3 | 0787777777
+         103 | Carol      | Adams     | carol.adams@company.com   | 2012-09-10 | 6700.00 |             2 | 0786666666
+         105 | Eve        | Martins   | eve.martins@company.com   | 2019-12-11 | 4000.00 |             3 | 0784444444
+         106 | Frank      | Green     | frank.green@company.com   | 2017-07-08 | 6000.00 |             8 | 0783333333
+         107 | Grace      | Brown     | grace.brown@company.com   | 2014-11-02 | 4900.00 |             5 | 0782222222
+         108 | Hank       | Wilson    | hank.wilson@company.com   | 2013-02-17 | 3100.00 |             6 | 0781111111
+(7 rows)
+
+
+Q.32. employee_management=# select * from projects where end_date >= current_date - interval '30 days';
+ project_id | project_name | start_date | end_date
+------------+--------------+------------+----------
+(0 rows)
+
+
+Q.33. employee_management=# select project_id, project_name, end_date - start_date as project_period_days from projects where end_date is not null;
+ project_id |     project_name      | project_period_days
+------------+-----------------------+---------------------
+        201 | HR Revamp             |                 364
+        202 | Finance Automation    |                 350
+        204 | Marketing Blitz 2025  |                 149
+        205 | Legal Compliance      |                 184
+        206 | CUstomer Portal       |                 364
+        207 | Sales Booster         |                 364
+        209 | Procurement Tracker   |                 245
+        210 | 0perations Streamline |                 365
+(8 rows)
+
+                                                             
+Q.34. employee_management=# select concat ( to_char(date '2025-07-23', 'FMMonth'), ' ', to_char(date '2025-07-23', 'dd'), ', ', to_char(date '2025-07-23', 'yyyy')) as formatted_date;
+ formatted_date
+----------------
+ July 23, 2025
+(1 row)
+                          ^
+Q.35. employee_management=# SELECT project_id, project_name, CASE WHEN end_date IS NULL THEN 'ongoing' ELSE 'completed' END AS project_status from projects;
+ project_id |       project_name        | project_status
+------------+---------------------------+----------------
+        201 | HR Revamp                 | completed
+        202 | Finance Automation        | completed
+        203 | IT Infrastracture Upgrade | ongoing
+        204 | Marketing Blitz 2025      | completed
+        205 | Legal Compliance          | completed
+        206 | CUstomer Portal           | completed
+        207 | Sales Booster             | completed
+        208 | R&D Pilot                 | ongoing
+        209 | Procurement Tracker       | completed
+        210 | 0perations Streamline     | completed
+(10 rows)
+
+
+Q.36. 
+employee_management=# SELECT employee_id, salary, CASE WHEN salary >= 10000 THEN 'High' WHEN salary >= 5000 THEN 'Medium' ELSE 'Low' END AS salary_label FROM employee;
+ employee_id | salary  | salary_label
+-------------+---------+--------------
+         101 | 4500.00 | Low
+         102 | 5200.00 | Medium
+         103 | 6700.00 | Medium
+         104 | 3800.00 | Low
+         105 | 4000.00 | Low
+         106 | 6000.00 | Medium
+         107 | 4900.00 | Low
+         108 | 3100.00 | Low
+         109 | 2700.00 | Low
+         110 | 3600.00 | Low
+(10 rows)
+
+
+Q.37. employee_management=# SELECT employee_id, COALESCE(email, 'No Email') AS email_display from employee;
+ employee_id |       email_display
+-------------+---------------------------
+         101 | alice.johnson@company.com
+         102 | bob.smith@company.com
+         103 | carol.adams@company.com
+         104 | david.lee@company.com
+         105 | eve.martins@company.com
+         106 | frank.green@company.com
+         107 | grace.brown@company.com
+         108 | hank.wilson@company.com
+         109 | ivy.clark@company.com
+         110 | jake.white@company.com
+(10 rows)
+
+
+Q.38. employee_management=# SELECT employee_id, hire_date, CASE WHEN hire_date < DATE '2015-01-01' THEN 'Veteran' ELSE 'New' END AS experience_level FROM employee;
+ employee_id | hire_date  | experience_level
+-------------+------------+------------------
+         101 | 2015-03-15 | New
+         102 | 2018-06-23 | New
+         103 | 2012-09-10 | Veteran
+         104 | 2020-01-05 | New
+         105 | 2019-12-11 | New
+         106 | 2017-07-08 | New
+         107 | 2014-11-02 | Veteran
+         108 | 2013-02-17 | Veteran
+         109 | 2021-08-30 | New
+         110 | 2022-05-19 | New
+(10 rows)
+
+
+Q39. employee_management=# select employee_id, coalesce(salary, 3000) as salary_default from employee;
+ employee_id | salary_default
+-------------+----------------
+         101 |        4500.00
+         102 |        5200.00
+         103 |        6700.00
+         104 |        3800.00
+         105 |        4000.00
+         106 |        6000.00
+         107 |        4900.00
+         108 |        3100.00
+         109 |        2700.00
+         110 |        3600.00
+(10 rows)
+
+
+
+Q.40. employee_management=# select department_name, case when department_name = 'IT' then 'Tech' when department_name = 'HR' then 'People' else 'Other' end as department_category from departments;
+     department_name      | department_category
+--------------------------+---------------------
+ Human Resources          | Other
+ Finance                  | Other
+ Infomation Technology    | Other
+ Marketing                | Other
+ Legal                    | Other
+ Operation                | Other
+ Customer Services        | Other
+ Sales                    | Other
+ Research and Development | Other
+ Procurement              | Other
+(10 rows)
+
+
+Q.41. employee_management=# select e.employee_id, case when p.project_id is null then 'unassigned' else 'assigned' end as project_status from employee e left join employee_projects p on e.employee_id = p.employee_id;
+ employee_id | project_status
+-------------+----------------
+         101 | assigned
+         102 | assigned
+         103 | assigned
+         104 | assigned
+         105 | assigned
+         106 | assigned
+         107 | assigned
+         108 | assigned
+         109 | assigned
+         110 | assigned
+(10 rows)
+
+
+Q.42. employee_management=# select employee_id, salary, case when salary >= 10000 then 'High Tax' when salary >= 60000 then 'Medium Tax' else 'Low Tax' end as tax_band from employee;
+ employee_id | salary  | tax_band
+-------------+---------+----------
+         101 | 4500.00 | Low Tax
+         102 | 5200.00 | Low Tax
+         103 | 6700.00 | Low Tax
+         104 | 3800.00 | Low Tax
+         105 | 4000.00 | Low Tax
+         106 | 6000.00 | Low Tax
+         107 | 4900.00 | Low Tax
+         108 | 3100.00 | Low Tax
+         109 | 2700.00 | Low Tax
+         110 | 3600.00 | Low Tax
+(10 rows)
+       
+                                                             ^
+Q.43. employee_management=# select project_id, start_date, case when end_date is null then 'ongoing' else case when end_date - start_date > 180 then 'long_term' else 'short_term' end end as duration_label from projects;
+ project_id | start_date | duration_label
+------------+------------+----------------
+        201 | 2023-01-01 | long_term
+        202 | 2022-05-15 | long_term
+        203 | 2024-01-01 | ongoing
+        204 | 2025-02-01 | short_term
+        205 | 2023-07-10 | long_term
+        206 | 2021-11-01 | long_term
+        207 | 2022-04-01 | long_term
+        208 | 2025-01-01 | ongoing
+        209 | 2024-03-15 | long_term
+        210 | 2022-09-01 | long_term
+(10 rows)
+
+
+Q.44. employee_management=# select employee_id, case when mod(employee_id, 2) = 0 then 'even id' else 'odd id' end as id_parity from employee;
+ employee_id | id_parity
+-------------+-----------
+         101 | odd id
+         102 | even id
+         103 | odd id
+         104 | even id
+         105 | odd id
+         106 | even id
+         107 | odd id
+         108 | even id
+         109 | odd id
+         110 | even id
+(10 rows)
+
+
+Q.45. employee_management=# select employee_id, concat(coalesce(first_name, 'nofirst'), ' ', coalesce(last_name, 'nolast')) as full_name from employee;
+ employee_id |   full_name
+-------------+---------------
+         101 | Alice Johnson
+         102 | Bob Smith
+         103 | Carol Adams
+         104 | David Lee
+         105 | Eve Martins
+         106 | Frank Green
+         107 | Grace Brown
+         108 | Hank Wilson
+         109 | Ivy Clark
+         110 | Jake White
+(10 rows)
+
+
+Q.46. employee_management=# select employee_id, first_name, case when length(first_name) > 10 then 'long name' else 'normal' end as name_length_label from employee;
+ employee_id | first_name | name_length_label
+-------------+------------+-------------------
+         101 | Alice      | normal
+         102 | Bob        | normal
+         103 | Carol      | normal
+         104 | David      | normal
+         105 | Eve        | normal
+         106 | Frank      | normal
+         107 | Grace      | normal
+         108 | Hank       | normal
+         109 | Ivy        | normal
+         110 | Jake       | normal
+(10 rows)
+
+
+Q.47. employee_management=# select employee_id, email, case when upper(email) like '%test%' then 'dummy account' else 'valid' end as email_type from employee;
+ employee_id |           email           | email_type
+-------------+---------------------------+------------
+         101 | alice.johnson@company.com | valid
+         102 | bob.smith@company.com     | valid
+         103 | carol.adams@company.com   | valid
+         104 | david.lee@company.com     | valid
+         105 | eve.martins@company.com   | valid
+         106 | frank.green@company.com   | valid
+         107 | grace.brown@company.com   | valid
+         108 | hank.wilson@company.com   | valid
+         109 | ivy.clark@company.com     | valid
+         110 | jake.white@company.com    | valid
+(10 rows)
+
+
+Q.48. employee_management=# select employee_id, hire_date, case when extract(year from hire_date) <= 2015 then 'Senoir' when extract(year from hire_date) <= 2020 then 'Mid_level' else 'Junior' end as seniority_level from employee;
+ employee_id | hire_date  | seniority_level
+-------------+------------+-----------------
+         101 | 2015-03-15 | Senoir
+         102 | 2018-06-23 | Mid_level
+         103 | 2012-09-10 | Senoir
+         104 | 2020-01-05 | Mid_level
+         105 | 2019-12-11 | Mid_level
+         106 | 2017-07-08 | Mid_level
+         107 | 2014-11-02 | Senoir
+         108 | 2013-02-17 | Senoir
+         109 | 2021-08-30 | Junior
+         110 | 2022-05-19 | Junior
+(10 rows)
+
+
+employee_management=# select employee_id, salary, case when salary < 3000 then 'Raise 20%' when salary < 7000 thrn 'Raise 10%' else 'Raise 5%' end as increment_suggestion from employee;
+ERROR:  syntax error at or near "thrn"
+LINE 1: ...salary < 3000 then 'Raise 20%' when salary < 7000 thrn 'Rais...
+                                                             ^
+Q.49. employee_management=# select employee_id, salary, case when salary < 3000 then 'Raise 20%' when salary < 7000 then 'Raise 10%' else 'Raise 5%' end as increment_suggestion from employee;
+ employee_id | salary  | increment_suggestion
+-------------+---------+----------------------
+         101 | 4500.00 | Raise 10%
+         102 | 5200.00 | Raise 10%
+         103 | 6700.00 | Raise 10%
+         104 | 3800.00 | Raise 10%
+         105 | 4000.00 | Raise 10%
+         106 | 6000.00 | Raise 10%
+         107 | 4900.00 | Raise 10%
+         108 | 3100.00 | Raise 10%
+         109 | 2700.00 | Raise 20%
+         110 | 3600.00 | Raise 10%
+(10 rows)
+
+               ^
+Q.50. employee_management=#  select employee_id, hire_date, case when extract(month from hire_date) = extract(month from current_date) then 'Anniversary month' else 'Not Anniversary month' end as anniversary_status from employee;
+ employee_id | hire_date  |  anniversary_status
+-------------+------------+-----------------------
+         101 | 2015-03-15 | Not Anniversary month
+         102 | 2018-06-23 | Not Anniversary month
+         103 | 2012-09-10 | Not Anniversary month
+         104 | 2020-01-05 | Not Anniversary month
+         105 | 2019-12-11 | Not Anniversary month
+         106 | 2017-07-08 | Not Anniversary month
+         107 | 2014-11-02 | Not Anniversary month
+         108 | 2013-02-17 | Not Anniversary month
+         109 | 2021-08-30 | Anniversary month
+         110 | 2022-05-19 | Not Anniversary month
+(10 rows) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
